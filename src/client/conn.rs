@@ -7,7 +7,7 @@ use tokio_rustls::rustls::{ClientConfig, RootCertStore, ServerName};
 use tokio_rustls::{rustls, TlsConnector};
 
 pub const HOST: &str = "irc.chat.twitch.tv";
-pub const PORT: u16 = 6697;
+pub const PORT: u16 = 443;
 
 pub type Stream = TlsStream<TcpStream>;
 
