@@ -2,9 +2,10 @@ name: SIMD Feature Matrix Testing
 
 on:
   push:
-    branches: [ "main", "perf/tag-parsing" ]
+    branches:
+      - main
   pull_request:
-    branches: [ "main", "perf/tag-parsing" ]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -41,18 +42,18 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
 
-      - name: Set up QEMU Emulation (ARM Only)
-        if: ${{ matrix.use_cross }}
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y qemu-user-static
+      # - name: Set up QEMU Emulation (ARM Only)
+      #   if: ${{ matrix.use_cross }}
+      #   run: |
+      #     sudo apt-get update
+      #     sudo apt-get install -y qemu-user-static
 
       - name: Install Cross-rs (ARM Only)
         if: ${{ matrix.use_cross }}
